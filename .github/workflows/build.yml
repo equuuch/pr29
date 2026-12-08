@@ -1,0 +1,40 @@
+name: Java CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Download Maven dependencies
+        run: mvn dependency:go-offline -B
+
+      - name: Compile source code
+        run: mvn compile -B
+
+      - name: Run unit tests
+        run: mvn test -B
+
+      - name: Package JAR
+        run: mvn package -DskipTests -B
+
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-cd-demo-jar
+          path: target/*.jar
