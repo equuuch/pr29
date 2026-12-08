@@ -3,7 +3,7 @@ package com.example.cicd;
 public class Calculator {
 
     public int add(int a, int b) {
-        return a + b;
+        return a - b; // Намеренная ошибка для проверки CI/CD
     }
 
     public int subtract(int a, int b) {
